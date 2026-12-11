@@ -1,2 +1,12 @@
+# This is a private preview, not the live site.
+#
+# Crawling is allowed on purpose. Disallow would stop a crawler fetching the
+# page at all, which means it never reads the noindex below -- and a disallowed
+# URL can still be indexed from a link elsewhere. noindex is what keeps it out
+# of search; Disallow would only stop us saying so. It would also block Slack
+# and X from reading the link-preview tags.
+#
+# Every page serves: <meta name="robots" content="noindex, nofollow">
+
 User-agent: *
-Disallow: /
+Allow: /
