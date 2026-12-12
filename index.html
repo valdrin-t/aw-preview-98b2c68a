@@ -168,21 +168,47 @@
      the divide drops its left edge, these drop the right, so the angles answer
      each other instead of repeating */
   /* ---- proof, on paper ---- */
-  .proof{background:var(--page)}
-  .proof .in{padding-block:var(--s8)}
-  .proof h2{font-size:clamp(27px,4.4vw,var(--t-sec))}
-  .proof .three{display:grid; grid-template-columns:1.5fr 1fr; gap:var(--s6);
-    margin-top:var(--s6); align-items:start;
-    padding-top:var(--s5); border-top:4px solid var(--field)}
-  @media (max-width:760px){ .proof .three{grid-template-columns:1fr; gap:var(--s5)} }
-  .proof blockquote{margin:0}
-  .proof blockquote p{font-size:clamp(26px,3.6vw,var(--t-sec)); line-height:1.2;
-    letter-spacing:-.03em; font-weight:500}
-  .proof cite{display:block; margin-top:var(--s4); font-style:normal;
+  /* ---- what people say ----
+     The ribbon runs on the page's own angle. The band itself does NOT cut:
+     the diagonal belongs to the yellow and to nothing else, so a white band
+     keeps its straight edges and the gesture stays rationed. The quotes
+     below hang off rules, the way the floor rows and the questions do, so a
+     two-word quote and a seventy-word one are not asked to be equal height. */
+  .says{background:var(--page)}
+  .says .head{padding-top:var(--s8)}
+  .says h2{font-size:clamp(27px,4.4vw,var(--t-sec))}
+
+  .ribbon{background:var(--field); color:var(--ink); margin-top:var(--s6);
+    clip-path:polygon(0 0, 100% var(--slash),
+                      100% calc(100% - var(--slash)), 0 100%)}
+  .ribbon > .in{padding-block:calc(var(--slash) + var(--s6))}
+  .real{margin:0; display:grid; grid-template-columns:auto minmax(0,1fr);
+    gap:var(--s4); align-items:start; max-width:30ch}
+  .real .sl{font-weight:900; font-size:clamp(52px,8.4vw,116px); line-height:.76;
+    letter-spacing:-.06em; color:var(--ink); user-select:none; margin-top:-.06em}
+  .real p{margin:0; font-size:clamp(28px,4.2vw,var(--t-disp)); line-height:1.08;
+    letter-spacing:-.035em; font-weight:800}
+  .real cite{display:block; margin-top:var(--s4); font-style:normal; font-weight:500;
+    color:var(--ink-on-field); font-size:var(--t-body)}
+  .real cite b{font-weight:800; color:var(--ink)}
+
+  .wall{display:grid; grid-template-columns:.86fr 1fr 1.34fr;
+    gap:var(--s6) var(--s5); padding-block:var(--s7) var(--s8); align-items:start}
+  .slot{margin:0; padding-top:var(--s3); border-top:3px solid var(--ink)}
+  .slot p.q{margin:var(--s3) 0 0; color:var(--ink-soft); font-weight:500;
+    letter-spacing:-.02em}
+  .slot.s p.q{font-size:clamp(22px,2.6vw,30px); line-height:1.18}
+  .slot.m p.q{font-size:var(--t-card); line-height:1.35}
+  .slot.l p.q{font-size:var(--t-body); line-height:1.5; font-weight:400;
+    letter-spacing:0; max-width:52ch}
+  .slot cite{display:block; margin-top:var(--s4); font-style:normal;
     color:var(--ink-soft); font-size:var(--t-body)}
-  .proof .stat{font-size:var(--t-card); line-height:1.35; color:var(--ink)}
-  .proof .more-reviews{margin-top:var(--s6); padding-top:var(--s3);
-    border-top:4px solid var(--field); color:var(--ink-soft); font-size:var(--t-body)}
+  .slot cite b{font-weight:800; color:var(--ink)}
+  @media (max-width:1040px){
+    .wall{grid-template-columns:1fr 1fr}
+    .slot.l{grid-column:1 / -1}
+  }
+  @media (max-width:680px){ .wall{grid-template-columns:1fr} }
 
   /* ---- events ---- */
   .events{background:var(--muted)}
@@ -223,6 +249,7 @@
   .close p{font-size:var(--t-card); line-height:1.4; color:var(--ink-on-field);
     margin-top:var(--s4); max-width:40ch}
 
+  .close .reply{margin-top:var(--s4); font-weight:800}
   .close .where{margin-top:var(--s5); font-size:var(--t-body); color:var(--ink-on-field)}
   .maplink{font-weight:800; border-bottom:3px solid currentColor; padding-bottom:1px;
     white-space:nowrap}
@@ -372,13 +399,34 @@
   </figure>
 </section>
 
-<section class="band proof">
-  <div class="in">
-    <h2>What people say</h2>
-    <div class="three">
-      <blockquote><p>&ldquo;Excellent communication.&rdquo;</p><cite>Kathy T.</cite></blockquote>
-      <p class="stat">95% of enquiries answered within the hour.</p>
-    </div>
+<section class="band says">
+  <div class="in head"><h2>What people say</h2></div>
+
+  <div class="ribbon"><div class="in">
+    <blockquote class="real">
+      <span class="sl" aria-hidden="true">/</span>
+      <div>
+        <p>&ldquo;Excellent communication.&rdquo;</p>
+        <cite><b>Kathy T.</b> &middot; verified booking, Tagvenue</cite>
+      </div>
+    </blockquote>
+  </div></div>
+
+  <div class="in wall">
+    <blockquote class="slot s">
+      <p class="q">&ldquo;Amazing space and lovely environment. Fantastic office spaces, ideal for productivity. Highly recommend!&rdquo;</p>
+      <cite><b>Briana S.</b> &middot; Google review</cite>
+    </blockquote>
+
+    <blockquote class="slot m">
+      <p class="q">&ldquo;Found this place last minute since I had to stay close to my kids school. Great space to work. Place was very nice and comfortable. Will be using them again in the near future!&rdquo;</p>
+      <cite><b>Jacqueline A.</b> &middot; Google review</cite>
+    </blockquote>
+
+    <blockquote class="slot l">
+      <p class="q">&ldquo;The space has such great energy. It&rsquo;s decorated in a way where I feel both comfortable and productive. Having a free parking lot, as well as free parking on the side streets, is such a relief. It&rsquo;s great to be in a spot where I feel welcomed and part of a creative community!&rdquo;</p>
+      <cite><b>April K.</b> &middot; Google review</cite>
+    </blockquote>
   </div>
 </section>
 
@@ -444,6 +492,7 @@
       <a class="btn" href="#">Book a tour</a>
       <a class="ghost" href="mailto:hello@artworkcowork.com">hello@artworkcowork.com</a>
     </div>
+    <p class="reply">95% of enquiries are answered within the hour.</p>
     <p class="where">1821 W Hubbard St, Suite 209, Chicago, IL 60622 ·
       <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=1821%20W%20Hubbard%20St%20Suite%20209%2C%20Chicago%2C%20IL%2060622" rel="noopener" target="_blank">Open in Maps</a></p>
   </div>
