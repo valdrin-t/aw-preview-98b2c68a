@@ -227,6 +227,12 @@
   .maplink{font-weight:800; border-bottom:3px solid currentColor; padding-bottom:1px;
     white-space:nowrap}
   .foot .maplink{border-bottom-color:var(--field)}
+  .where-facts{list-style:none; margin:var(--s3) 0 0; padding:0}
+  .where-facts li{position:relative; padding-left:18px; margin-top:var(--s2);
+    color:var(--on-ink-soft); line-height:1.4}
+  .where-facts li::before{content:""; position:absolute; left:0; top:.55em;
+    width:8px; height:8px; background:var(--field)}
+  .where-facts b{color:#fff; font-weight:800}
   /* ---- footer: a screen of its own ---- */
   .foot{background:var(--dark); color:#fff; min-height:min(100vh,840px);
     display:flex; flex-direction:column; justify-content:space-between;
@@ -326,8 +332,8 @@
 
 <section class="band facts">
   <div class="in">
-    <span>Open twenty-four hours</span>
-    <span>Twenty free parking spaces</span>
+    <span>Open 24/7</span>
+    <span>20 free parking spaces</span>
     <span>Kitchenette, printing and supplies</span>
     <span>Five stars on every listing</span>
   </div>
@@ -392,8 +398,6 @@
 <section class="band faq" id="questions">
   <div class="in">
     <h2>Questions people ask</h2>
-    <p class="lead">The things worth knowing before you come, answered here rather than three
-      listings deep on somebody else's site.</p>
     <dl>
       <div class="qa">
         <dt>Can I just turn up?</dt>
@@ -469,8 +473,10 @@
         <p class="gap">On Hubbard between Ashland and Damen. Look for the sign reading
           Hubbard Street Lofts.</p>
         <p class="gap"><a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=1821%20W%20Hubbard%20St%20Suite%20209%2C%20Chicago%2C%20IL%2060622" rel="noopener" target="_blank">Open in Maps</a></p>
-        <p class="gap">Open twenty-four hours, every day, on automated member access.
-          Twenty free parking spaces on site.</p>
+        <ul class="where-facts">
+          <li><b>Open 24/7</b>, on automated member access</li>
+          <li><b>20</b> free parking spaces on site</li>
+        </ul>
       </div>
     </div>
     <ul class="social">
